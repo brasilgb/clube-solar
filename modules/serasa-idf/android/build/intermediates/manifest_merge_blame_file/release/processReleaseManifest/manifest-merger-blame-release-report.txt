@@ -1,0 +1,16 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="br.com.lojasolar.serasaidf" >
+4
+5    <uses-sdk android:minSdkVersion="26" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-permission android:name="android.permission.INTERNET" />
+7-->/home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/src/main/AndroidManifest.xml:2:3-65
+7-->/home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/src/main/AndroidManifest.xml:2:20-62
+8    <uses-permission android:name="android.permission.CAMERA" />
+8-->/home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/src/main/AndroidManifest.xml:3:3-63
+8-->/home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/src/main/AndroidManifest.xml:3:20-60
+9
+10</manifest>

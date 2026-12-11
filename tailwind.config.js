@@ -12,6 +12,7 @@ module.exports = {
           line: '#DCE9FF',
           navy: '#0B1C30',
           blue: '#00458C',
+          sky: '#0084D6',
           orange: '#F18800',
           muted: '#64748B',
           green: '#16A34A',

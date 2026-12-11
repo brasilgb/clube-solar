@@ -1,0 +1,10 @@
+{
+  "name": "serasa-idf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ponte do app com o SerasaExperianIDFSDK (liveness FaceTec e captura de documentos).",
+  "main": "index.ts",
+  "license": "UNLICENSED",
+  "author": "Lojas Solar",
+  "homepage": "https://developer.serasaexperian.com.br/api/serasa-experian-idf-sdk/v1/outras-plataformas-moveis/react-native"
+}

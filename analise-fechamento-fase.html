@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clube Solar: fechamento da fase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<style>
+/* VOICE work: documento de decisão para o time, lido em 2 minutos
+   IDEA placa científica: um quadro de paridade marcado à tinta, item por item
+   PICTURE quadro de 15 áreas x 2 apps com marcas de status, e a contagem do que falta
+   COLOUR branco, tinta #10131a, carmim #c1121f (falta/bloqueia), prússia #0b4f8a (pronto); noite #0f1217
+   TYPE Literata display + Literata texto
+   LAYOUT título e conclusão em cima, quadro largo logo abaixo; listas por prioridade; no celular tudo em uma coluna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#5b6070,#a2a8b5);--line:light-dark(#e2e4ea,#262b35);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2ff);--amb:light-dark(#9a6200,#f0b44c);--tint:light-dark(#f4f6fa,#161a22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.w{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding:clamp(28px,5vw,56px) 0 20px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+.lead{font-size:18px;max-width:68ch;margin:0}
+.meta{color:var(--mute);font-size:14px;margin-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:22px 0 0}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1;font-weight:700}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.r{border-color:var(--red)}.fg.r b{color:var(--red)}
+.fg.b{border-color:var(--blue)}.fg.b b{color:var(--blue)}
+.fg.a{border-color:var(--amb)}.fg.a b{color:var(--amb)}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;flex:none}
+nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+section{padding:34px 0 8px}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.board{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 7.5em;gap:12px;padding:9px 14px;border-top:1px solid var(--line);align-items:baseline}
+.row:first-child{border-top:0;background:var(--tint);font-size:13px;color:var(--mute);font-weight:600}
+.row .n{font-weight:600}
+.row .s,.row .c{font-size:14px;color:var(--mute)}
+.tag{justify-self:start;font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.ok{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.up{color:var(--blue);background:color-mix(in srgb,var(--blue) 22%,transparent)}
+.pa{color:var(--amb);background:color-mix(in srgb,var(--amb) 15%,transparent)}
+.no{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row .s,.row .c{grid-column:1/-1}.row:first-child{display:none}}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.items li{display:grid;grid-template-columns:2.2em minmax(0,1fr) 8.5em;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.items .k{font-weight:700;color:var(--red)}
+.items.p1 .k{color:var(--amb)}
+.items.p2 .k{color:var(--blue)}
+.items b{display:block}
+.items p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.items code,p code,td code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;overflow-wrap:anywhere}
+.who{font-size:13px;font-weight:600;color:var(--mute);text-align:right}
+@media(max-width:640px){.items li{grid-template-columns:2em minmax(0,1fr)}.who{grid-column:2;text-align:left}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.box{background:var(--tint);border-radius:6px;padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:17px}
+.box ul{margin:0;padding-left:18px;font-size:15px}
+.box li{margin:4px 0}
+footer{color:var(--mute);font-size:14px;padding:30px 0 48px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>O clube-solar já cobre o solar-app; faltam 9 itens para fechar a fase</h1>
+<p class="lead">Todas as 36 telas do solar-app têm equivalente no clube-solar, quase sempre com o backend novo (GRP/LOG), login com renovação de chave e push funcionando. O que segura o fechamento não são telas: são endereços de teste no código, dados fictícios na home logada, a configuração de publicação (EAS) e três pontos que a loja e o backend exigem.</p>
+<p class="meta">Levantamento do código em 07/12/2026: solar-app 1.6.3 (Expo 57) e clube-solar 1.7.0 (Expo 58), ambos <code>com.loja.solar</code>.</p>
+<div class="figs">
+<div class="fg b"><b>10</b><span>de 17 áreas com paridade ou melhor</span></div>
+<div class="fg r"><b>9</b><span>bloqueiam o fechamento</span></div>
+<div class="fg a"><b>8</b><span>ajustes depois da 1ª versão</span></div>
+<div class="fg"><b>4</b><span>recursos do solar-app ainda ausentes</span></div>
+</div>
+</div></header>
+<nav class="scroll w" aria-label="Seções">
+<a href="#quadro">Quadro comparativo</a><a href="#p0">Bloqueia o fechamento</a><a href="#p1">Depois da 1ª versão</a><a href="#melhor">Onde já é melhor</a><a href="#proxima">Próxima fase</a>
+</nav>
+<main class="w">
+<section id="quadro">
+<h2>Quadro comparativo por área</h2>
+<p class="sub">Cada área do solar-app e o estado dela no clube-solar.</p>
+<div class="board" id="board"></div>
+</section>
+
+<section id="p0">
+<h2>Bloqueia o fechamento da fase</h2>
+<p class="sub">Sem estes, o build não pode ir para a loja como atualização do app atual.</p>
+<ul class="items" id="p0list"></ul>
+</section>
+
+<section id="p1">
+<h2>Ajustes logo depois da primeira versão</h2>
+<p class="sub">Não impedem a publicação, mas ficaram abertos nos testes ou no código.</p>
+<ul class="items p1" id="p1list"></ul>
+</section>
+
+<section id="melhor">
+<h2>Onde o clube-solar já supera o solar-app</h2>
+<div class="two">
+<div class="box"><h3>Conta e acesso</h3><ul>
+<li>Cadastro de novo cliente e primeiro acesso de verdade (no solar-app levavam a telas vazias).</li>
+<li>Chave de acesso com renovação automática, sem derrubar o cliente.</li>
+<li>Proteção de rota por tela; visitante cai no login e volta.</li>
+</ul></div>
+<div class="box"><h3>Dinheiro e pedidos</h3><ul>
+<li>PIX confere o pagamento sozinho a cada 15 s.</li>
+<li>Cartão guarda o comprovante pendente e reenvia.</li>
+<li>Cashback mostra os produtos de cada nota.</li>
+<li>Compras e assistência numa tela, com os itens expandindo.</li>
+</ul></div>
+<div class="box"><h3>Loja e conteúdo</h3><ul>
+<li>Ofertas em grade com WhatsApp da loja mais próxima.</li>
+<li>Contato e lojas com toque para ligar, e-mail, rota e WhatsApp.</li>
+<li>FAQ com busca e categorias.</li>
+</ul></div>
+<div class="box"><h3>Base técnica</h3><ul>
+<li>Acessibilidade em botões, abas e campos (o solar-app não tinha).</li>
+<li>Atualização dentro do app no Android.</li>
+<li>Push carrega só se o build tem o módulo nativo.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="proxima">
+<h2>Candidatos para a próxima fase</h2>
+<p class="sub">Funcionalidades novas, que nenhum dos dois apps tem hoje.</p>
+<ul class="items p2" id="p2list"></ul>
+</section>
+</main>
+<footer class="w">Prioridades sugeridas a partir do código; a ordem dentro de cada lista é a recomendada para atacar.</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={ok:['ok','Paridade'],up:['up','Melhor'],pa:['pa','Parcial'],no:['no','Falta']};
+const board=[
+['Login, senha e biometria','CPF + senha, biometria, sessão por token','Mesmo fluxo com LOG_USU_*, renovação de chave','up'],
+['Primeiro acesso e cadastro','Tela "não registrado" sem cadastro real','Cadastro completo + fotos + criação de senha','up'],
+['Meus dados e alterar senha','Editar dados, alterar senha','GRP_CARREGA/ALTERA_CLIENTE, LOG_USU_CHANGE','ok'],
+['Exclusão de dados','Formulário só visual, não chama o backend','Não existe','no'],
+['Crediário e documentos','Ficha + 5 fotos (token chegava vazio)','Ficha + 5 fotos, envio por foto','up'],
+['Carnê e pagamento','Parcelas, PIX e cartão Cielo','Igual, com PIX automático e comprovante pendente','up'],
+['Cashback','Saldo, extrato, solicitar e estornar','Igual + produtos da nota','up'],
+['Compras e assistência','Duas áreas separadas','Uma tela com abas e detalhes','ok'],
+['Assinar documentos','Lista + WebView','Lista + navegador interno, mas no servidor de teste','pa'],
+['Privacidade (LGPD)','2 consentimentos','Até 5 termos + link da política','up'],
+['Lojas e mapa','Mapa, troca de cidade, rota','Mapa, busca de cidade, contato por loja','ok'],
+['Home, carrossel e ofertas','Carrossel e atalhos','Carrossel, ofertas, saldo e carnê reais; blocos fictícios na home logada','pa'],
+['FAQ e contato','Abas fixas; contato só texto','Busca, categorias; contato tocável','up'],
+['Versão e atualização','Bloqueio + OTA (expo-updates)','Bloqueio + in-app update Android; sem OTA','pa'],
+['Push','FCM + Notifee + extensão iOS de imagem','FCM + Notifee testado no Android; sem extensão iOS','pa'],
+['Links externos (deep link)','Esquema lojassolarapp e links lojasolar.com.br','Esquema clubesolar, sem links do site','no'],
+['Publicação (EAS)','Projeto, canais e versão remota (código 84)','Sem projectId, owner e eas.json','no']
+];
+document.getElementById('board').innerHTML='<div class="row"><span>Área</span><span>solar-app</span><span>clube-solar</span><span>Situação</span></div>'+board.map(r=>'<div class="row"><span class="n">'+esc(r[0])+'</span><span class="s">'+esc(r[1])+'</span><span class="c">'+esc(r[2])+'</span><span class="tag '+st[r[3]][0]+'">'+st[r[3]][1]+'</span></div>').join('');
+const li=(arr,pre)=>arr.map((r,i)=>'<li><span class="k">'+pre+(i+1)+'</span><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><span class="who">'+esc(r[2])+'</span></li>').join('');
+const p0=[
+['Apontar para os servidores de produção','<code>API_URL</code> está no servidor local 172.16.1.67:9090, o pagamento com cartão herda esse endereço e as assinaturas usam o servidor de teste (8088, marcado TEMP). Definir o endereço por ambiente (desenvolvimento, teste, produção).','App'],
+['Configurar o EAS do app da loja','Faltam <code>owner: hgpsolar</code>, <code>extra.eas.projectId</code> e o <code>eas.json</code> com os canais. Sem isso o build não sai assinado como <code>com.loja.solar</code> nem continua o código de versão da loja (hoje 84).','App + você'],
+['Tirar os dados fictícios da home logada','"Cliente Ouro desde 2018", limite de R$ 3.800, a barra "1 de 10 parcelas", a Smart TV da "Última compra", o banner Black e "Ofertas que combinam com você" vêm de <code>home/data.ts</code>. Trocar por dados reais ou retirar os blocos.','App'],
+['Dar ação ou remover os botões mortos','Sino de notificações, "Comprar &amp; Catálogo", "Ver extrato completo", "Aproveitar", "Ver todos pedidos", "Certificado de garantia", "Segunda via NF-e", "Comprar" das ofertas, "Atendimento" e, no menu, "Termos de Uso" e "Políticas de Troca".','App'],
+['Ofertas com a data de hoje','<code>fetchOffers</code> envia datas fixas (26/06 a 30/11). Sem datas o serviço já devolve as vigentes hoje.','App'],
+['Exclusão de conta','A Apple exige excluir a conta pelo app. No solar-app a tela só simulava; no clube-solar ela não existe. Precisa de um serviço no backend e de uma tela.','Backend + app'],
+['Manter os links antigos funcionando','O esquema mudou de <code>lojassolarapp</code> para <code>clubesolar</code>, e o intent de <code>*.lojasolar.com.br</code> do Android não existe mais. Push e campanhas com links antigos param de abrir o app.','App'],
+['Assinaturas por serviço GRP com chave','<code>WS_SIGNATURES_BY_CUSTOMER</code> recebe o código do cliente no corpo, sem a user-key: qualquer um que saiba um código vê os documentos. Criar o GRP equivalente no serviceapp.','Backend'],
+['Confirmar os campos das fotos do cadastro','No <code>GRP_IMAGENS_CLIENTE</code>, só <code>selfCliente</code> foi confirmado; <code>Documento</code>, <code>Assinatura</code>, <code>Endereco</code> e <code>Renda</code> ainda precisam de um envio de teste.','Teste']
+];
+const p1=[
+['Push no iPhone','Ainda não testado. Falta também a extensão de serviço que o solar-app tem para mostrar a imagem com o app fechado.','App'],
+['Push com o app aberto','Último cenário do Android não testado (<code>[push] Recebido com o app aberto</code>).','Teste'],
+['Imagem do push','O envio manda o link com <code>&amp;amp;</code> e foto de 1200 px; com o app fechado a imagem não baixou a tempo.','Quem envia'],
+['Sair desvincula o aparelho','O <code>grava-device</code> nunca limpa o cliente: depois de sair, o aparelho segue recebendo push daquele cliente.','Backend'],
+['Regra de versão do iOS no backend','<code>grava-device-versao</code> compara com <code>"iOS"</code>, mas o app manda <code>"ios"</code>; iPhones são conferidos pela regra do Android.','Backend'],
+['Atualização OTA','O solar-app corrige JavaScript sem passar pela loja (expo-updates). O clube-solar não tem. Decidir se entra.','Decisão'],
+['Modo escuro','<code>userInterfaceStyle</code> está "automatic", mas não há estilos escuros. Fixar em "light" até existir o tema.','App'],
+['Limpeza','<code>services/docscanner.ts</code> sem uso, dependências sem uso (expo-device, expo-glass-effect, expo-system-ui, expo-linking), versão 1.0.0 no package.json, URL da App Store "a confirmar".','App']
+];
+const p2=[
+['Central de notificações','Dar sentido ao sino: listar os pushes recebidos e marcar como lidos.','Backend + app'],
+['Comprar e catálogo','Hoje abre o site. Pode virar busca de produtos, ou ao menos o site no navegador interno.','Decisão'],
+['Segunda via de NF-e e certificado de garantia','Os botões existem na home; o backend já tem <code>WS_SEGUNDA_VIA_BOLETO</code> e o histórico de notas.','Backend + app'],
+['Parcelamento no cartão','Os dois apps cobram sempre em 1 vez.','Backend + app'],
+['Pesquisa de satisfação','O serviceapp tem <code>GRP_PESQUISA_SATISFACAO</code>; nenhum app usa.','App'],
+['Relatório de falhas','Nenhum dos dois apps tem (Sentry ou Crashlytics) nem tela de erro geral.','App']
+];
+document.getElementById('p0list').innerHTML=li(p0,'');
+document.getElementById('p1list').innerHTML=li(p1,'');
+document.getElementById('p2list').innerHTML=li(p2,'');
+}
+</script>
+</body>
+</html>

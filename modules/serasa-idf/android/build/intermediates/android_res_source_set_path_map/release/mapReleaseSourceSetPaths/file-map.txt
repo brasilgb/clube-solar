@@ -1,0 +1,9 @@
+br.com.lojasolar.serasaidf.serasa-idf-pngs-0 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/build/generated/res/pngs/release
+br.com.lojasolar.serasaidf.serasa-idf-updated_navigation_xml-1 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/build/generated/updated_navigation_xml/release
+br.com.lojasolar.serasaidf.serasa-idf-mergeReleaseResources-2 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+br.com.lojasolar.serasaidf.serasa-idf-mergeReleaseResources-3 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+br.com.lojasolar.serasaidf.serasa-idf-release-4 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/build/intermediates/merged_res/release/mergeReleaseResources
+br.com.lojasolar.serasaidf.serasa-idf-release-5 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/build/intermediates/packaged_res/release/packageReleaseResources
+br.com.lojasolar.serasaidf.serasa-idf-main-6 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/src/main/res
+br.com.lojasolar.serasaidf.serasa-idf-release-7 /home/anderson/projects/expo/clube-solar/modules/serasa-idf/android/src/release/res
+gradleHome-0 /home/anderson/.gradle

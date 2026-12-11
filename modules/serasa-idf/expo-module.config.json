@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["SerasaIdfModule"]
+  },
+  "android": {
+    "modules": ["br.com.lojasolar.serasaidf.SerasaIdfModule"]
+  }
+}

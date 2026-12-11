@@ -1,0 +1,56 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+// Credenciais e chaves vêm do android/gradle.properties, escrito pelo plugins/with-serasa-idf.js
+// a partir do .env. Sem elas o módulo compila uma versão vazia, que só responde "não configurado".
+def serasaEnabled = (findProperty('serasaIdf.enabled') ?: 'false').toString() == 'true'
+def sdkKeyHomolog = (findProperty('serasaIdf.sdkKeyHomolog') ?: '').toString()
+def sdkKeyProducao = (findProperty('serasaIdf.sdkKeyProducao') ?: '').toString()
+// Só para teste: -PserasaIdf.homologRelease=true gera um release (não depurável) apontando para a
+// homologação da Serasa. Nunca usar em build de loja.
+def homologRelease = (findProperty('serasaIdf.homologRelease') ?: 'false').toString() == 'true'
+def releaseKey = homologRelease ? sdkKeyHomolog : sdkKeyProducao
+def releaseSdk = homologRelease ? '3.2.0-stage' : '3.2.0'
+
+group = 'br.com.lojasolar'
+version = '1.0.0'
+
+android {
+  namespace "br.com.lojasolar.serasaidf"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    consumerProguardFiles 'proguard-rules.pro'
+  }
+  buildFeatures {
+    buildConfig true
+  }
+  buildTypes {
+    // Debug usa o SDK e a chave de homologação; release, os de produção (como pede a Serasa).
+    debug {
+      buildConfigField 'String', 'SDK_KEY', "\"${sdkKeyHomolog}\""
+    }
+    release {
+      buildConfigField 'String', 'SDK_KEY', "\"${releaseKey}\""
+    }
+  }
+  sourceSets {
+    main {
+      java.srcDirs += serasaEnabled ? 'src/sdk/java' : 'src/stub/java'
+    }
+  }
+}
+
+dependencies {
+  if (serasaEnabled) {
+    // ComponentActivity (registro dos launchers); a versão final vem da resolução do app.
+    implementation 'androidx.activity:activity:1.10.1'
+    debugImplementation 'br.com.serasaexperian.android:serasa-sdk:3.2.0-stage'
+    releaseImplementation "br.com.serasaexperian.android:serasa-sdk:${releaseSdk}"
+    // FaceTec e documento têm um artefato só para os dois ambientes (não existe -stage).
+    implementation 'br.com.serasaexperian.android:serasa-sdk-facetec:3.2.0'
+    implementation 'br.com.serasaexperian.android:serasa-sdk-doc:3.2.0'
+  }
+}
